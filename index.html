@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stop Watch </title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: hsl(0, 0%, 30%);
+        }
+
+        .container {
+            font-size: 3rem;
+            color: white;
+            background-color: black;
+            box-shadow: 1px 2px 20px 1px hsl(0, 0%, 10%);
+            border: 1px solid hsl(0, 0%, 60%);
+            border-radius: 15px;
+            padding: 10px;
+            margin: 5px;
+        }
+
+        .btns {
+            margin: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 1.2rem;
+            border-radius: 15px;
+            background-color: hsl(0, 0%, 10%);
+            border: 1px solid hsl(0, 0%, 60%);
+            color: white;
+
+        }
+
+        button:hover {
+            background-color: rgb(255, 153, 0);
+            color: black;
+        }
+
+        button:active {
+            background-color: rgb(254, 183, 77);
+        }
+    </style>
+
+</head>
+
+
+<body>
+    <div class="container">
+        <span id="min">0</span>
+        <span>:</span>
+        <span id="sec">0</span>
+        <span>:</span>
+        <span id="mili">0</span>
+    </div>
+    <div class="btns">
+        <button id="start-btn" onclick="start()">Start</button>
+        <button id="pause-btn" onclick="pause()">Pause</button>
+        <button id="reset-btn" onclick="reset()">Reset</button>
+    </div>
+
+
+    <script>
+        // Starting Value
+        let mins = sec = miliSec = "0";
+        let timer = null;
+
+
+        // start function
+        function start() {
+
+            // check the timer already run [ if( 5 !== null ) is false then cannot start new timer just return it]
+            if (timer !== null) return;
+
+            // this is increase the numbers 
+            timer = setInterval(() => {
+
+                miliSec++;
+
+                if (miliSec == 100) {
+                    miliSec = 0;
+                    sec++;
+                }
+
+                if (sec == 60) {
+                    sec = 0;
+                    mins++;
+                }
+
+                if (mins == 60) {
+                    clearInterval(timer)
+                }
+
+                //every 100ms its updating display
+                updateDisplay()
+
+            }, 100)
+        }
+
+
+        // the pause function
+        function pause() {
+
+            // the clear interver is used to clear the setIntervel()
+            clearInterval(timer)
+
+            //then its change to time null . that timer check its should be false then it allows start  .
+            timer = null;
+
+        }
+        function reset() {
+            let mins = sec = miliSec = "0";
+
+        }
+
+
+
+
+        function updateDisplay() {
+
+            function preZero(num) {
+                return num < 10 ? "0" + num : num;
+            }
+
+            document.getElementById("min").innerText = preZero(mins);
+            document.getElementById("sec").innerText = preZero(sec);
+            document.getElementById("mili").innerText = preZero(miliSec);
+
+        }
+
+
+
+    </script>
+</body>
+
+</html>

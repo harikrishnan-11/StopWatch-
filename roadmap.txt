@@ -1,0 +1,27 @@
+Page loads
+
+timer = null
+        │
+        ▼
+Click Start
+        │
+        ▼
+timer = setInterval(...)
+timer = 8
+        │
+        ▼
+Timer running
+        │
+        ▼
+Click Pause
+        │
+        ▼
+clearInterval(8)
+timer = null
+        │
+        ▼
+Click Start again
+        │
+        ▼
+New timer created
+timer = 9

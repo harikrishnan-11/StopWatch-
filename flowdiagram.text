@@ -1,0 +1,102 @@
+                    PAGE LOAD
+                        │
+                        ▼
+               mins = 0
+               sec = 0
+               miliSec = 0
+               timer = null
+                        │
+                        ▼
+                 User clicks Start
+                        │
+                        ▼
+            Is timer !== null ?
+                 ┌───────────────┐
+          Yes ◄──┤ timer running?│──► No
+                 └───────────────┘
+                  │                  │
+                  │                  ▼
+                  │       timer = setInterval(...)
+                  │                  │
+                  │                  ▼
+                  │      Every 100ms executes
+                  │                  │
+                  │                  ▼
+                  │          miliSec++
+                  │                  │
+                  │                  ▼
+                  │      miliSec == 100 ?
+                  │          │
+                  │     Yes  ▼
+                  │     miliSec = 0
+                  │     sec++
+                  │          │
+                  │          ▼
+                  │      sec == 60 ?
+                  │          │
+                  │     Yes  ▼
+                  │     sec = 0
+                  │     mins++
+                  │          │
+                  │          ▼
+                  │     updateDisplay()
+                  │          │
+                  │          ▼
+                  └──────────┘
+                  (Loop every 100ms)
+
+
+Pause Flow
+
+
+User clicks Pause
+        │
+        ▼
+clearInterval(timer)
+        │
+        ▼
+timer = null
+        │
+        ▼
+Stopwatch stopped
+
+
+
+
+
+
+Reset Flow
+
+User clicks Reset
+        │
+        ▼
+pause()
+        │
+        ▼
+clearInterval(timer)
+        │
+        ▼
+timer = null
+        │
+        ▼
+mins = 0
+sec = 0
+miliSec = 0
+        │
+        ▼
+updateDisplay()
+        │
+        ▼
+Display shows
+
+00 : 00 : 00
+
+timer = null
+     │
+     ├── No timer running ✅
+     └── Start is allowed.
+
+timer = 5 (or any interval ID)
+     │
+     ├── Timer is already running ✅
+     └── Start is blocked.
