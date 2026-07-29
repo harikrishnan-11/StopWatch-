@@ -134,9 +134,7 @@
 
         function updateDisplay() {
 
-            function preZero(num) {
-                return num < 10 ? "0" + num : num;
-            }
+        const preZero = (num) => num < 10 ? "0" + num : num;
 
             document.getElementById("min").innerText = preZero(mins);
             document.getElementById("sec").innerText = preZero(sec);
