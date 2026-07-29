@@ -125,7 +125,15 @@
 
         }
         function reset() {
-            let mins = sec = miliSec = "0";
+
+            //first pause
+            pause()
+
+            //then change value to zero the
+         mins = sec = miliSec = "0";
+
+        //  update the value in display
+         updateDisplay()
 
         }
 
